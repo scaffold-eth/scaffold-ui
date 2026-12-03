@@ -1,4 +1,5 @@
 import { Abi, AbiFunction, Address } from "abitype";
+import { toFunctionSignature } from "viem";
 import { WriteOnlyFunctionForm } from "./WriteOnlyFunctionForm.js";
 import { GenericContract, InheritedFunctions } from "../types.js";
 
@@ -35,10 +36,10 @@ export const ContractWriteMethods = ({
 
   return (
     <>
-      {functionsToDisplay.map(({ fn, inheritedFrom }, idx) => (
+      {functionsToDisplay.map(({ fn, inheritedFrom }) => (
         <WriteOnlyFunctionForm
           abi={contract.abi as Abi}
-          key={`${fn.name}-${idx}}`}
+          key={`${contract.address}-${toFunctionSignature(fn)}`}
           abiFunction={fn}
           onChange={onChange}
           contractAddress={contract.address}

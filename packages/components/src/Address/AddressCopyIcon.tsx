@@ -56,6 +56,7 @@ export const AddressCopyIcon = ({ className, address }: { className?: string; ad
         copyToClipboard(address);
       }}
       type="button"
+      aria-label="Copy address"
     >
       {isCopiedToClipboard ? (
         <CheckCircleIcon className={className} />

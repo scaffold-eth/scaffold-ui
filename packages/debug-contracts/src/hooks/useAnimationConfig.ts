@@ -6,13 +6,18 @@ export function useAnimationConfig<T>(data: T) {
   const [showAnimation, setShowAnimation] = useState(false);
   const [prevData, setPrevData] = useState<T>();
 
-  useEffect(() => {
-    if (prevData !== undefined && prevData !== data) {
-      setShowAnimation(true);
-      setTimeout(() => setShowAnimation(false), ANIMATION_TIME);
-    }
+  if (prevData !== data) {
     setPrevData(data);
-  }, [data, prevData]);
+    if (prevData !== undefined) {
+      setShowAnimation(true);
+    }
+  }
+
+  useEffect(() => {
+    if (!showAnimation) return;
+    const timeoutId = setTimeout(() => setShowAnimation(false), ANIMATION_TIME);
+    return () => clearTimeout(timeoutId);
+  }, [showAnimation]);
 
   return {
     showAnimation,

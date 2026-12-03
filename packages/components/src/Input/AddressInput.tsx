@@ -55,6 +55,11 @@ export const AddressInput = ({ value, name, placeholder, onChange, disabled, sty
   });
 
   const [enteredEnsName, setEnteredEnsName] = useState<string>();
+  const [prevValue, setPrevValue] = useState(value);
+  if (prevValue !== value) {
+    setPrevValue(value);
+    setEnteredEnsName(undefined);
+  }
 
   const reFocus = isEnsAddressError || isEnsNameError || ensName === null || ensAddress === null;
 
@@ -66,10 +71,6 @@ export const AddressInput = ({ value, name, placeholder, onChange, disabled, sty
     setEnteredEnsName(settledValue);
     onChange(ensAddress);
   }, [ensAddress, onChange, settledValue]);
-
-  useEffect(() => {
-    setEnteredEnsName(undefined);
-  }, [value]);
 
   return (
     <BaseInput<Address>
