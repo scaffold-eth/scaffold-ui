@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 
+const subscribeNoop = () => () => {};
+
 export const SwitchTheme = ({ className }: { className?: string }) => {
   const { setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  // false on the server and during hydration, true once mounted on the client
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
 
   const isDarkMode = resolvedTheme === "dark";
 
@@ -17,10 +24,6 @@ export const SwitchTheme = ({ className }: { className?: string }) => {
     }
     setTheme("dark");
   };
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 
@@ -43,9 +46,9 @@ export const SwitchTheme = ({ className }: { className?: string }) => {
       {/* Icon Display */}
       <div className="flex items-center justify-center w-6 h-6">
         {isDarkMode ? (
-          <MoonIcon className="h-5 w-5 transition-all duration-200 ease-in-out text-[var(--color-sui-primary-content)]" />
+          <MoonIcon className="h-5 w-5 transition-colors duration-200 ease-in-out text-[var(--color-sui-primary-content)]" />
         ) : (
-          <SunIcon className="h-5 w-5 transition-all duration-200 ease-in-out text-[var(--color-sui-primary)]" />
+          <SunIcon className="h-5 w-5 transition-colors duration-200 ease-in-out text-[var(--color-sui-primary)]" />
         )}
       </div>
     </div>
