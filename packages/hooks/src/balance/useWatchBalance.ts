@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { type UseBalanceParameters, useBalance, useBlockNumber } from "wagmi";
 import type { Chain } from "viem";
@@ -31,9 +31,15 @@ export const useWatchBalance = (useBalanceParameters: UseWatchBalanceOptions) =>
     chainId: useBalanceParameters.chain?.id,
   });
 
+  // wagmi returns a new queryKey array every render; read the latest one so only a new block triggers invalidation.
+  const queryKeyRef = useRef(queryKey);
+  useLayoutEffect(() => {
+    queryKeyRef.current = queryKey;
+  });
+
   useEffect(() => {
-    void queryClient.invalidateQueries({ queryKey });
-  }, [blockNumber]);
+    void queryClient.invalidateQueries({ queryKey: queryKeyRef.current });
+  }, [blockNumber, queryClient]);
 
   return restUseBalanceReturn;
 };
