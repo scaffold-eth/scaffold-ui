@@ -39,7 +39,7 @@ export const ContractWriteMethods = ({
       {functionsToDisplay.map(({ fn, inheritedFrom }) => (
         <WriteOnlyFunctionForm
           abi={contract.abi as Abi}
-          key={toFunctionSignature(fn)}
+          key={`${contract.address}-${toFunctionSignature(fn)}`}
           abiFunction={fn}
           onChange={onChange}
           contractAddress={contract.address}
