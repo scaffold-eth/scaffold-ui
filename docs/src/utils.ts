@@ -20,7 +20,7 @@ import {
   celoAlfajores,
 } from "viem/chains";
 
-const DEFAULT_ALCHEMY_API_KEY = "cR4WnXePioePZ5fFrnSiR";
+const DEFAULT_ALCHEMY_API_KEY = "alch_POFG1pxL3l8M1WB7WHNS-";
 
 const ALCHEMY_API_KEY = import.meta.env.VITE_ALCHEMY_API_KEY || DEFAULT_ALCHEMY_API_KEY;
 
