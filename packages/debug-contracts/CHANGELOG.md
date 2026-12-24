@@ -1,5 +1,18 @@
 # @scaffold-ui/debug-contracts
 
+## 0.1.12
+
+### Patch Changes
+
+- 810999c: Add `ContractSkeleton`, a loading placeholder sharing the layout of `Contract`, so the page barely shifts when the contract replaces it.
+
+  Fix three layout issues. The `Multiply by 1e18 (wei)` tooltip of `IntegerInput` and the `Wallet not connected or in the wrong network` tooltip of the `Send` button are aligned to the right edge of their buttons (new `top-end` and `bottom-end` positions of `Tooltip`), so they no longer make narrow screens scroll sideways. A contract variable keeps the height of one line while its value loads, so rows and cards below no longer jump when values arrive.
+
+- b43d6fd: Mark `Contract` and `IntegerInput` as client components (`"use client"`). Both call React hooks, so importing them into a React Server Component (Next.js App Router, Vocs v2) previously threw at render. The components package already marks its interactive components this way; this brings debug-contracts in line.
+- a54075d: Fix ESM output: add file extensions to relative imports so packages load in Node without a bundler and keep types under `nodenext`
+- Updated dependencies [a54075d]
+  - @scaffold-ui/components@0.1.13
+
 ## 0.1.11
 
 ### Patch Changes
