@@ -126,7 +126,7 @@ export const WriteOnlyFunctionForm = ({
           <div className="flex flex-shrink-0 self-start">
             <Tooltip
               content="Wallet not connected or in the wrong network"
-              position="bottom"
+              position="bottom-end"
               show={writeDisabled}
             >
               <button

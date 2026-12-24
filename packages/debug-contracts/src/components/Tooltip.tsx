@@ -1,6 +1,6 @@
 import React, { ReactNode } from "react";
 
-export type TooltipPosition = "top" | "top-end" | "bottom" | "left" | "right";
+export type TooltipPosition = "top" | "top-end" | "bottom" | "bottom-end" | "left" | "right";
 
 export type TooltipProps = {
   children: ReactNode;
@@ -19,6 +19,8 @@ const getPositionClasses = (position: TooltipPosition): string => {
       return "bottom-full right-0 mb-2";
     case "bottom":
       return "top-full left-1/2 transform -translate-x-1/2 mt-2";
+    case "bottom-end":
+      return "top-full right-0 mt-2";
     case "left":
       return "right-full top-1/2 transform -translate-y-1/2 mr-2";
     case "right":
@@ -36,6 +38,8 @@ const getArrowClasses = (position: TooltipPosition): string => {
       return "absolute top-full right-4 border-4 border-transparent border-t-sui-primary";
     case "bottom":
       return "absolute bottom-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-b-sui-primary";
+    case "bottom-end":
+      return "absolute bottom-full right-4 border-4 border-transparent border-b-sui-primary";
     case "left":
       return "absolute left-full top-1/2 transform -translate-y-1/2 border-4 border-transparent border-l-sui-primary";
     case "right":
