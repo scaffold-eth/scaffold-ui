@@ -101,6 +101,7 @@ const NumberDisplay = ({ value }: { value: bigint }) => {
         <button
           className="p-1 text-sui-primary-content/60 hover:text-sui-primary-content hover:bg-sui-primary-neutral transition-colors duration-200 w-6 h-6 flex items-center justify-center cursor-pointer"
           onClick={() => setIsEther(!isEther)}
+          aria-label={isEther ? "Multiply by 1e18" : "Divide by 1e18"}
         >
           <ArrowsRightLeftIcon className="h-3 w-3 opacity-65" />
         </button>

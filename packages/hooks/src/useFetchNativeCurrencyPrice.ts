@@ -67,20 +67,20 @@ const fetchPriceFromUniswap = async ({
       abi: ABI,
     };
 
-    const reserves = await mainnetPublicClient.readContract({
-      ...wagmiConfig,
-      functionName: "getReserves",
-    });
-
-    const token0Address = await mainnetPublicClient.readContract({
-      ...wagmiConfig,
-      functionName: "token0",
-    });
-
-    const token1Address = await mainnetPublicClient.readContract({
-      ...wagmiConfig,
-      functionName: "token1",
-    });
+    const [reserves, token0Address, token1Address] = await Promise.all([
+      mainnetPublicClient.readContract({
+        ...wagmiConfig,
+        functionName: "getReserves",
+      }),
+      mainnetPublicClient.readContract({
+        ...wagmiConfig,
+        functionName: "token0",
+      }),
+      mainnetPublicClient.readContract({
+        ...wagmiConfig,
+        functionName: "token1",
+      }),
+    ]);
     const token0 = [TOKEN, DAI].find((token) => token.address === token0Address) as Token;
     const token1 = [TOKEN, DAI].find((token) => token.address === token1Address) as Token;
     const pair = new Pair(

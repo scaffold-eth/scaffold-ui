@@ -61,6 +61,7 @@ export const DisplayVariable = ({
         <button
           className="p-1 text-sui-primary-content/60 hover:text-sui-primary-content dark:hover:bg-sui-primary-neutral hover:bg-sui-primary transition-colors duration-200 cursor-pointer ml-1"
           onClick={async () => await refetch()}
+          aria-label="Refresh"
         >
           {isFetching ? (
             <div className="w-3 h-3 border border-sui-primary-subtle border-t-transparent animate-spin"></div>

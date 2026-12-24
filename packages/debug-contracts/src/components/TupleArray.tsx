@@ -59,25 +59,17 @@ export const TupleArray = ({ abiTupleParameter, setParentForm, parentStateObject
   }, [JSON.stringify(form, replacer)]);
 
   const addInput = () => {
-    setAdditionalInputs((previousValue) => {
-      const newAdditionalInputs = [...previousValue, abiTupleParameter.components];
-
-      // Add the new inputs to the form
-      setForm((form) => {
-        const newForm = { ...form };
-        abiTupleParameter.components.forEach((component: any, componentIndex: any) => {
-          const key = getFunctionInputKey(
-            `${newAdditionalInputs.length - 1}_${abiTupleParameter.name || "tuple"}`,
-            component,
-            componentIndex,
-          );
-          newForm[key] = "";
-        });
-        return newForm;
+    const newIndex = additionalInputs.length;
+    // Add the new inputs to the form
+    setForm((form) => {
+      const newForm = { ...form };
+      abiTupleParameter.components.forEach((component: any, componentIndex: any) => {
+        const key = getFunctionInputKey(`${newIndex}_${abiTupleParameter.name || "tuple"}`, component, componentIndex);
+        newForm[key] = "";
       });
-
-      return newAdditionalInputs;
+      return newForm;
     });
+    setAdditionalInputs((previousValue) => [...previousValue, abiTupleParameter.components]);
   };
 
   const removeInput = () => {
@@ -132,6 +124,7 @@ export const TupleArray = ({ abiTupleParameter, setParentForm, parentStateObject
           <button
             className="btn-dc btn-dc-secondary min-h-9 min-w-9"
             onClick={addInput}
+            aria-label="Add tuple"
           >
             +
           </button>
@@ -139,6 +132,7 @@ export const TupleArray = ({ abiTupleParameter, setParentForm, parentStateObject
             <button
               className="btn-dc btn-dc-secondary min-h-9 min-w-9"
               onClick={removeInput}
+              aria-label="Remove tuple"
             >
               -
             </button>

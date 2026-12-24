@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MAX_DECIMALS_USD, useEtherInput, SIGNED_NUMBER_REGEX } from "@scaffold-ui/hooks";
 import { SwitchIcon } from "../icons/SwitchIcon.js";
 import { BaseInput } from "./BaseInput.js";
@@ -48,8 +48,12 @@ export const EtherInput = ({
   const [sourceUsdMode, setSourceUsdMode] = useState(defaultUsdMode ?? false);
   const [displayUsdMode, setDisplayUsdMode] = useState(defaultUsdMode ?? false);
 
+  // Keep the latest callback without re-running the notify effect when the parent passes a new function.
+  // Layout effects run before passive effects, so the effect below always calls the current callback.
   const onValueChangeRef = useRef(onValueChange);
-  onValueChangeRef.current = onValueChange;
+  useLayoutEffect(() => {
+    onValueChangeRef.current = onValueChange;
+  });
 
   const { valueInEth, valueInUsd, isNativeCurrencyPriceLoading, isNativeCurrencyPriceError } = useEtherInput({
     value: sourceValue,

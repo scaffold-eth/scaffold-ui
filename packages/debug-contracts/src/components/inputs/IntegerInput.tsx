@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import { parseEther } from "viem";
 import { CommonInputProps, IntegerVariant, isValidInteger } from "../../utils/inputs.js";
 import { BaseInput } from "@scaffold-ui/components";
@@ -19,21 +19,13 @@ export const IntegerInput = ({
   variant = IntegerVariant.UINT256,
   disableMultiplyBy1e18 = false,
 }: IntegerInputProps) => {
-  const [inputError, setInputError] = useState(false);
+  const inputError = !isValidInteger(variant, value);
   const multiplyBy1e18 = useCallback(() => {
     if (!value) {
       return;
     }
     return onChange(parseEther(value).toString());
   }, [onChange, value]);
-
-  useEffect(() => {
-    if (isValidInteger(variant, value)) {
-      setInputError(false);
-    } else {
-      setInputError(true);
-    }
-  }, [value, variant]);
 
   return (
     <BaseInput

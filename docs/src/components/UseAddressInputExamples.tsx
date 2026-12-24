@@ -12,6 +12,7 @@ export const UseAddressInputBasicExample = () => {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Enter ENS name (e.g., vitalik.eth)"
+        aria-label="ENS name"
         style={{
           width: "100%",
           maxWidth: "300px",
@@ -43,6 +44,7 @@ export const UseAddressInputWithResolutionExample = () => {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Try: vitalik.eth or 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"
+        aria-label="ENS name or address"
         disabled={isEnsAddressLoading || isEnsNameLoading}
         style={{
           width: "100%",
@@ -97,6 +99,7 @@ export const UseAddressInputErrorExample = () => {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="Enter ENS name (try: invalidensname.eth)"
+        aria-label="ENS name"
         style={{
           width: "100%",
           maxWidth: "300px",

@@ -30,15 +30,17 @@ export const TxReceipt = ({ txResult }: { txResult: TransactionReceipt }) => {
             />
           )}
         </div>
-        <div
-          className="flex-1 flex items-center justify-between cursor-pointer py-1.5 pl-1 pr-4"
+        <button
+          type="button"
+          className="flex-1 flex items-center justify-between cursor-pointer py-1.5 pl-1 pr-4 text-left"
           onClick={toggleExpanded}
+          aria-expanded={isExpanded}
         >
           <strong className="text-sm">Transaction Receipt</strong>
           <ChevronDownIcon
             className={`h-4 w-4 transition-transform duration-200 flex-shrink-0 ${isExpanded ? "rotate-180" : ""}`}
           />
-        </div>
+        </button>
       </div>
       <div
         className={`overflow-auto transition-all duration-300 ease-in-out ${
