@@ -7,6 +7,7 @@
   --color-sui-base-100: #ffffff;
   --color-sui-neutral: #212638;
   --color-sui-neutral-content: #ffffff;
+  --color-sui-skeleton-base-on-subtle: var(--color-sui-primary);
 
   /* Utility colors */
   --shadow-center: 0 0 12px -2px rgb(0 0 0 / 0.05);
@@ -19,6 +20,7 @@
   --color-sui-neutral: #f9fbff;
   --color-sui-neutral-content: #385183;
   --color-sui-accent: #4969a6;
+  --color-sui-skeleton-base-on-subtle: var(--color-sui-primary-subtle);
 }
 
 @layer components {

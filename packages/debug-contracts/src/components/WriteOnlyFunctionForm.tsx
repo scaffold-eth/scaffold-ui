@@ -126,8 +126,9 @@ export const WriteOnlyFunctionForm = ({
           <div className="flex flex-shrink-0 self-start">
             <Tooltip
               content="Wallet not connected or in the wrong network"
-              position="bottom"
+              position="bottom-end"
               show={writeDisabled}
+              contentClassName="w-max max-w-[calc(100vw-3rem)] whitespace-normal text-center"
             >
               <button
                 className="btn-dc btn-dc-secondary btn-sm"
